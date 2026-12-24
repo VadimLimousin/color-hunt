@@ -345,3 +345,4 @@ body #v-grille .btn{font:500 15px var(--sys)}
 #rules li::before{content:counter(r) ".";position:absolute;left:0}
 #rules .never{gap:8px;padding:0}
 #rules .never input{width:20px;height:20px;flex:none;margin:0}
+#rules li::before{width:12px;text-align:right}              /* numbers line up on the period */
