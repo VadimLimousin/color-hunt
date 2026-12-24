@@ -58,9 +58,10 @@ void main(){
 }
 let W0=0,H0=0;
 function size(){if(innerWidth===W0&&Math.abs(innerHeight-H0)<160)return;W0=innerWidth;H0=innerHeight;const d=Math.min(1.5,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;if(!drops.length||Math.abs(A-innerWidth/innerHeight)>.3)seed();if(gl){gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(u.res,W0,H0);gl.uniform1f(u.px,d)}draw()}
-let time=12;
+const SEED=(Date.now()/1000)%10000;                // new lamp at every visit
+let time=12+SEED%600;
 const data=new Float32Array(48);let drops=[],A=.5;
-const rnd=i=>{const v=Math.sin(i*127.1+311.7)*43758.5453;return v-Math.floor(v)};
+const rnd=i=>{const v=Math.sin(i*127.1+311.7+SEED)*43758.5453;return v-Math.floor(v)};
 function seed(){
   A=innerWidth/innerHeight;const n=A>1?11:7,cols=A>1?4:2,rows=Math.ceil(n/cols);
   drops=Array.from({length:n},(_,i)=>({x:A*((i%cols)+.3+.4*rnd(i))/cols,y:(Math.floor(i/cols)+.3+.4*rnd(i+20))/rows,vx:0,vy:0,
