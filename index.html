@@ -7,12 +7,13 @@
 <meta name="description" content="Choisis une couleur, photographie-la, compose ta grille 3×3. Tes photos restent sur ton appareil.">
 <meta name="claude:search" content="Site en français pour le jeu du color hunt : une page d’accueil, un menu et un créateur de grille photo 3×3 avec couleur de fond. On ajoute jusqu’à neuf photos, on les réordonne, puis on enregistre l’image. Une roue des couleurs tire la couleur à chasser et une collection garde les grilles sur l’appareil.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Cormorant+Garamond:wght@500;700&family=Raleway:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <canvas id="lava" aria-hidden="true"></canvas>
 <main class="app" id="scroller">
 <div id="v-accueil">
+  <button class="aide glass" id="aide" type="button" aria-label="Les règles du défi">?</button>
   <div class="hello">
     <h1 class="ask">On se fait une<br>color hunt ?</h1>
     <div class="under">
@@ -125,12 +126,25 @@
 
 <div id="viewer" role="dialog" aria-label="Ta grille" aria-hidden="true"><img id="big" alt="Ta grille"><button id="viewDel" type="button">Retirer</button></div>
 
+<div class="back" id="rules" aria-hidden="true">
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <h2 id="rulesTitle">Chasse aux couleurs</h2>
+    <ol>
+      <li>Tire une couleur avec la roue.</li>
+      <li>Pars en balade avec un appareil ou ton téléphone pour prendre 9&nbsp;photos sur le thème de ta couleur.</li>
+      <li>Compose ta grille 3×3, puis garde-la ou partage-la.</li>
+    </ol>
+    <label class="never" id="rulesNever"><input type="checkbox" id="rulesNo">Ne plus afficher</label>
+    <button id="rulesOk" type="button">C’est parti&nbsp;!</button>
+  </div>
+</div>
+
 <div class="drop">Dépose tes photos ici</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="file" accept="image/*" multiple hidden>
-<script src="app.js?v=3"></script>
-<script src="accueil.js?v=3"></script>
-<script src="roue.js?v=3"></script>
-<script src="collection.js?v=3"></script>
+<script src="app.js?v=4"></script>
+<script src="accueil.js?v=4"></script>
+<script src="roue.js?v=4"></script>
+<script src="collection.js?v=4"></script>
 </body>
 </html>

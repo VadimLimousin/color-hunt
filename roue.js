@@ -52,7 +52,7 @@ hub.addEventListener('click',e=>{if(!e.detail)spin()}); // keyboard
 box.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 spinBtn.addEventListener('click',()=>spin());
 take.addEventListener('click',()=>{
-  if(!chosen)return;window.dispatchEvent(new CustomEvent('chasse',{detail:chosen[1]}));window.dispatchEvent(new CustomEvent('va',{detail:'grille'}));
+  if(!chosen)return;window.dispatchEvent(new CustomEvent('chasse',{detail:chosen[1]}));window.dispatchEvent(new CustomEvent('va',{detail:'grille'}));window.dispatchEvent(new CustomEvent('regles',{detail:{name:chosen[0],hex:chosen[1]}}));
 });
 const ready=()=>{draw();paint()};
 addEventListener('resize',ready);ready();

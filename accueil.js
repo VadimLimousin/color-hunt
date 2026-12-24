@@ -123,3 +123,23 @@ page.addEventListener('click',e=>{
   page.classList.add('open');go.setAttribute('aria-expanded','true');
 });
 })();
+
+
+/* the rules: after choosing a colour, or from the ? on the welcome scene */
+(()=>{
+const box=document.getElementById('rules'),ok=document.getElementById('rulesOk'),aide=document.getElementById('aide'),never=document.getElementById('rulesNever'),no=document.getElementById('rulesNo');
+const KEY='color-hunt-regles-vues';
+const skip=()=>{try{return localStorage.getItem(KEY)==='1'}catch(e){return false}};
+no.addEventListener('change',()=>{try{no.checked?localStorage.setItem(KEY,'1'):localStorage.removeItem(KEY)}catch(e){}});
+const show=c=>{
+  never.hidden=!c;no.checked=skip();           // the ? button always shows the rules
+  box.classList.add('open');box.setAttribute('aria-hidden','false');
+};
+const hide=()=>{box.classList.remove('open');box.setAttribute('aria-hidden','true')};
+aide.addEventListener('click',e=>{e.stopPropagation();show(null)});
+window.addEventListener('regles',e=>{if(!skip())show(e.detail)});
+window.addEventListener('hashchange',hide);
+ok.addEventListener('click',hide);
+box.addEventListener('click',e=>{if(e.target===box)hide()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
+})();
