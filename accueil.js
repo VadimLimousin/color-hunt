@@ -121,11 +121,12 @@ const page=document.getElementById('v-accueil'),go=page.querySelector('.go');
 page.addEventListener('click',e=>{
   if(page.classList.contains('open')||e.target.closest('a'))return;
   page.classList.add('open');go.setAttribute('aria-expanded','true');
+  window.dispatchEvent(new CustomEvent('regles',{detail:true}));    // the rules, unless ticked away
 });
 })();
 
 
-/* the rules: after choosing a colour, or from the ? on the welcome scene */
+/* the rules: on the first tap of the welcome scene, or from the ? on the welcome scene */
 (()=>{
 const box=document.getElementById('rules'),ok=document.getElementById('rulesOk'),aide=document.getElementById('aide'),never=document.getElementById('rulesNever'),no=document.getElementById('rulesNo');
 const KEY='color-hunt-regles-vues';
