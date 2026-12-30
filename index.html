@@ -8,8 +8,8 @@
 <title>Color Hunt</title>
 <meta name="description" content="Choisis une couleur, photographie-la, compose ta grille 3×3. Tes photos restent sur ton appareil.">
 <meta name="claude:search" content="Site en français pour le jeu du color hunt : une page d’accueil, un menu et un créateur de grille photo 3×3 avec couleur de fond. On ajoute jusqu’à neuf photos, on les réordonne, puis on enregistre l’image. Une roue des couleurs tire la couleur à chasser et une collection garde les grilles sur l’appareil.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Cormorant+Garamond:wght@500;700&family=Raleway:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Fredoka:wght@500&family=Nunito:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <canvas id="lava" aria-hidden="true"></canvas>
@@ -33,12 +33,18 @@
   <nav class="scnav" aria-label="Menu"><div class="burgerbar glass"><button class="burger" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="items"><a href="#accueil">Accueil</a><a href="#roue" aria-current="page">Roue</a><a href="#grille">Grille</a><a href="#galerie">Collection</a></div></div></nav>
   <div class="pane glass">
     <h1>Tire ta couleur</h1>
+    <div class="wrow" id="wrow">
+      <button type="button" id="wprev" aria-label="Roue précédente">‹</button>
+      <span class="wslot"><b id="wname" aria-live="polite">Couleurs</b></span>
+      <button type="button" id="wnext" aria-label="Roue suivante">›</button>
+    </div>
     <div class="wheelbox">
       <div id="disc"><canvas id="roueCv" aria-hidden="true"></canvas><div class="gloss"></div></div>
       <span class="pointer" aria-hidden="true"></span>
       <button id="hub" class="hub glass" type="button" aria-label="Lancer la roue"></button>
     </div>
-    <button id="spin" class="tirage" type="button"><i aria-hidden="true"></i><span id="tirage" aria-live="polite">Lance la roue</span></button>
+    <button id="spin" class="tirage" type="button"><i aria-hidden="true"></i><span id="tirage" aria-live="polite"></span></button>
+    <div class="wdots" id="wdots" aria-hidden="true"></div>
     <button id="take" class="take glass" type="button">Chasser cette couleur</button>
   </div>
 </section>
@@ -63,13 +69,13 @@
   <button class="btn" id="shuffle" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Mélanger</button>
 </section>
 </div>
-<section class="card glass" aria-label="Couleur de fond">
+<div class="drawer" id="drawer"><div><section class="card glass" aria-label="Couleur de fond">
   <div class="cardhead"><b>Fond</b><span id="hex">#FFFFFF</span></div>
   <div class="pal" id="pal"></div>
   <div class="sug" id="sug" hidden>
     <div class="sughead"><b>Couleur chassée</b><span id="huntHex">—</span></div>
     <div class="hrow">
-      <div class="cell"><button class="sq" id="huntTile" type="button" aria-label="Couleur chassée, ouvrir la roue"></button><small>Chassée</small></div>
+      <div class="cell"><button class="sq" id="huntTile" type="button" aria-label="Couleur chassée, l’utiliser comme fond"></button><small>Chassée</small></div>
       <div id="opts"></div>
     </div>
     <div class="tools">
@@ -78,10 +84,8 @@
       <button class="pill" id="auto" type="button">✦ Auto</button>
     </div>
   </div>
-</section>
-
-<div class="spacer"></div>
-<div class="savebar"><div class="savesplit" id="savesplit"><button class="save" id="save" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span id="savetxt">Enregistrer</span></button><button class="save dest" id="toColl" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>Collection</span></button><button class="save dest" id="toPhone" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0-6-6m6 6 6-6M5 21h14"/></svg><span>Téléphone</span></button></div></div>
+</section></div></div>
+<div class="savebar"><button class="colorbtn glass" id="colorBtn" type="button" aria-expanded="false"><i aria-hidden="true"></i><span>Fond</span></button><div class="savesplit" id="savesplit"><button class="save" id="save" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg><span id="savetxt">Enregistrer</span></button><button class="save dest" id="toColl" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span>Collection</span></button><button class="save dest" id="toPhone" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0-6-6m6 6 6-6M5 21h14"/></svg><span>Téléphone</span></button></div></div>
 </section>
 
 <section id="v-galerie" aria-label="Ma collection">
@@ -144,9 +148,9 @@
 <div class="drop">Dépose tes photos ici</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="file" accept="image/*" multiple hidden>
-<script src="app.js?v=6"></script>
-<script src="accueil.js?v=6"></script>
-<script src="roue.js?v=6"></script>
-<script src="collection.js?v=6"></script>
+<script src="app.js?v=10"></script>
+<script src="accueil.js?v=10"></script>
+<script src="roue.js?v=10"></script>
+<script src="collection.js?v=10"></script>
 </body>
 </html>

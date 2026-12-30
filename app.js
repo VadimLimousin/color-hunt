@@ -35,6 +35,7 @@ function setBg(hex,save=true){
   hexEl.textContent=bg.toUpperCase();let hit=false;
   pal.querySelectorAll('button.sw').forEach(b=>{const on=b.dataset.hex===bg;b.setAttribute('aria-pressed',on);if(on)hit=true});
   customSw.classList.toggle('on',!hit);if(!hit){customSw.style.setProperty('--c',bg)}
+  $('#huntTile').setAttribute('aria-pressed',$('#huntHex').textContent.toLowerCase()===bg);
   document.querySelectorAll('#opts .sq').forEach(b=>b.setAttribute('aria-pressed',b.dataset.hex===bg));
   if(save){try{localStorage.setItem('chg-bg',bg)}catch(e){}}}
 
@@ -97,7 +98,7 @@ function setHunted(hex,manual){hunted.hex=hex;hunted.manual=manual;renderSug()}
 function renderSug(){
   if(!hunted.manual)hunted.hex=autoHunted();
   const box=$('#sug');box.hidden=!hunted.hex;if(!hunted.hex)return;
-  const hx=hunted.hex;$('#huntHex').textContent=hx.toUpperCase();$('#huntTile').style.setProperty('--c',hx);
+  const hx=hunted.hex;$('#huntHex').textContent=hx.toUpperCase();$('#huntTile').style.setProperty('--c',hx);$('#huntTile').setAttribute('aria-pressed',hx===bg);
   const row=$('#opts');row.textContent='';
   options(hx).forEach(([name,c])=>{
     const cell=document.createElement('div');cell.className='cell';
@@ -152,7 +153,7 @@ wv.addEventListener('input',()=>{ws.v=wv.value/100;wEmit()});
 $('#wdone').addEventListener('click',closeWheel);
 wheel.addEventListener('click',e=>{if(e.target===wheel)closeWheel()});
 const openHuntWheel=()=>openWheel('Couleur chassée',hunted.hex||bg,h=>setHunted(h,true));
-$('#huntTile').addEventListener('click',openHuntWheel);
+$('#huntTile').addEventListener('click',()=>setBg(hunted.hex));
 $('#wheelHunt').addEventListener('click',openHuntWheel);
 
 /* pipette: choose a photo, then pick a color inside it */
@@ -520,4 +521,25 @@ title.addEventListener('touchstart',e=>{swipeY=e.touches.length===1?e.touches[0]
 title.addEventListener('touchend',e=>{if(swipeY!==null&&swipeY-e.changedTouches[0].clientY>40)go('roue');swipeY=null},{passive:true});
 window.addEventListener('hashchange',()=>go(fromHash()));
 mark(fromHash());go(fromHash(),false);
+})();
+
+/* preview: the colour drawer */
+(()=>{const g=document.getElementById('v-grille'),b=document.getElementById('colorBtn');
+/* largeur de la grille panneau ouvert : toute la place entre le haut de la carte et le panneau, 13 px entre les deux */
+const fit=()=>{
+  const pane=g.querySelector('.gpane'),card=g.querySelector('#drawer .card'),bar=g.querySelector('.savebar');
+  const top=pane.getBoundingClientRect().top-parseFloat(getComputedStyle(pane).marginTop)+13;
+  const btn=g.querySelector('#colorBtn').getBoundingClientRect().top; // 13 px au-dessus des boutons
+  const room=btn-13-top-(card.offsetHeight+13),w=Math.max(150,Math.min(pane.clientWidth-26,room-28));
+  g.style.setProperty('--open-w',w+'px');
+  // grand écran : la place en trop se partage au-dessus et en dessous du bloc de la grille
+  g.style.setProperty('--pane-top',13+Math.max(0,room-28-w)/2+'px');
+};
+addEventListener('resize',()=>{if(g.classList.contains('colors'))fit()});
+const set=on=>{if(on)fit();g.classList.toggle('colors',on);b.setAttribute('aria-expanded',on);b.querySelector('span').textContent=on?'Fermer':'Fond'};
+b.addEventListener('click',()=>set(!g.classList.contains('colors')));
+document.getElementById('save').addEventListener('click',()=>set(false));
+new MutationObserver(()=>g.classList.toggle('saving',document.getElementById('savesplit').classList.contains('split'))).observe(document.getElementById('savesplit'),{attributes:true});
+new MutationObserver(()=>b.style.setProperty('--c',document.getElementById('hex').textContent)).observe(document.getElementById('hex'),{childList:true});
+b.style.setProperty('--c',document.getElementById('hex').textContent);
 })();
